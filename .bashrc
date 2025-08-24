@@ -1,7 +1,6 @@
 # All the default Omarchy aliases and functions
 # (don't mess with these directly, just overwrite them here!)
 source ~/.local/share/omarchy/default/bash/rc
-export OPENAI_API_KEY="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"
 
 # Add your own exports, aliases, and functions here.
 # Set a custom prompt with the directory revealed (alternatively use https://starship.rs)
@@ -20,7 +19,6 @@ export PATH=$PATH:"$HOME/bin"
 # pure-bash-prompt
 source $HOME/.config/pure-prompt-bash/pure.bash
 # Delete all files under Trash folder : run by yazi
-alias emptytrash='rm -rf ~/.local/share/Trash/files/* ~/.local/share/Trash/info/*'
 
 ## autin & ble
 # 1) Atuin first (its bind commands run against readline)
@@ -135,7 +133,7 @@ alias ffv='fzf_full_view'
 alias fzh='fzf_help'
 
 # ---- Eza (better ls) -----
-alias ls="eza -la --group-directories-first \
+alias le="eza -la --group-directories-first \
 	  --color=always --long --git --no-filesize --icons=always --no-time --no-user --no-permissions"
 
 
@@ -146,6 +144,12 @@ alias sb="source ~/.bashrc"
 alias nh="nvim ~/.bash_history"
 alias nt="nvim ~/.tmux.conf"
 alias nb="nvim ~/.bashrc"
+
+# pacman helpful commands
+alias paclocal="pacman -Qq | fzf --style full --preview 'pacman -Qi {1}' | xargs -ro sudo pacman -Rns"
+alias pacremote="pacman -Slq |fzf  --style full --preview 'pacman -Si {1}' | xargs -ro sudo pacman -S"
+# delete all files Trash folder that were deleted from yazi
+alias emptytrash='rm -rf ~/.local/share/Trash/files/* ~/.local/share/Trash/info/*'
 
 function ycd() {
 	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
